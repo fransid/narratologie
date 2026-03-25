@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imparfait & Passé Simple – Fransid</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a1628;
+    --surface:   #0f2044;
+    --card:      #132654;
+    --border:    #1e3a7a;
+    --accent1:   #f4820a;
+    --accent2:   #3ab4f2;
+    --gold:      #f5c842;
+    --correct:   #22d47a;
+    --wrong:     #ff4f6d;
+    --text:      #e8f0ff;
+    --muted:     #7a9ac9;
+    --radius:    14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #071020 0%, #0d1f45 60%, #102050 100%);
+    border-bottom: 2px solid var(--border);
+    padding: 22px 32px 18px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(58,180,242,.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header img {
+    height: 80px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.5);
+    flex-shrink: 0;
+  }
+  .header-text { flex: 1; }
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--gold), var(--accent1));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+  }
+  .header-text p.subtitle {
+    color: var(--muted);
+    font-size: .9rem;
+    margin-top: 4px;
+    font-weight: 600;
+    letter-spacing: .5px;
+  }
+  .header-text p.author {
+    color: var(--accent2);
+    font-size: .85rem;
+    margin-top: 2px;
+    font-weight: 700;
+  }
+
+  /* ── INTRO BANNER ── */
+  .intro-banner {
+    background: linear-gradient(90deg, rgba(58,180,242,.12), rgba(244,130,10,.10));
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 10px 10px 0;
+    margin: 24px 32px 8px;
+    padding: 14px 20px;
+    font-size: .95rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .intro-banner strong { color: var(--gold); }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 12px 32px 0;
+    padding: 12px 20px;
+    background: rgba(255,255,255,.03);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    font-size: .85rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .legend-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+  }
+  .dot-imp  { background: var(--accent2); }
+  .dot-ps   { background: var(--accent1); }
+  .dot-ok   { background: var(--correct); }
+  .dot-err  { background: var(--wrong); }
+
+  /* ── MAIN GRID ── */
+  main {
+    padding: 24px 32px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ── EXERCISE CARD ── */
+  .ex-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    position: relative;
+    transition: box-shadow .25s;
+  }
+  .ex-card:hover { box-shadow: 0 4px 24px rgba(58,180,242,.08); }
+
+  .ex-number {
+    position: absolute;
+    top: -14px; left: 20px;
+    background: linear-gradient(135deg, var(--accent1), var(--gold));
+    color: #0a1628;
+    font-weight: 900;
+    font-size: .8rem;
+    padding: 3px 12px;
+    border-radius: 20px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+
+  .ex-sentence {
+    margin-top: 6px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .ex-sentence em {
+    font-style: normal;
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 400;
+  }
+
+  /* ── BLANKS ROW ── */
+  .blanks-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+    align-items: center;
+  }
+  .blank-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .blank-label {
+    font-size: .72rem;
+    color: var(--muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding-left: 4px;
+  }
+  input.blank {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    width: 200px;
+    outline: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  input.blank::placeholder { color: var(--muted); font-weight: 400; }
+  input.blank:focus {
+    border-color: var(--accent2);
+    box-shadow: 0 0 0 3px rgba(58,180,242,.15);
+  }
+  input.blank.correct {
+    border-color: var(--correct);
+    background: rgba(34,212,122,.08);
+    box-shadow: 0 0 0 3px rgba(34,212,122,.15);
+  }
+  input.blank.wrong {
+    border-color: var(--wrong);
+    background: rgba(255,79,109,.08);
+    box-shadow: 0 0 0 3px rgba(255,79,109,.15);
+  }
+
+  /* ── FEEDBACK ── */
+  .feedback {
+    margin-top: 10px;
+    font-size: .88rem;
+    font-weight: 700;
+    min-height: 20px;
+    padding: 0 4px;
+    transition: opacity .3s;
+  }
+  .feedback.correct-msg { color: var(--correct); }
+  .feedback.wrong-msg   { color: var(--wrong); }
+
+  /* ── CORRIGÉ DETAIL ── */
+  .corrige-detail {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: rgba(255,255,255,.04);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    font-size: .9rem;
+    line-height: 1.6;
+    color: #c9d9f0;
+  }
+  .corrige-detail strong { color: var(--gold); }
+  .corrige-detail .correct-form { color: var(--correct); font-weight: 800; }
+
+  /* ── VALIDATE BTN per card ── */
+  .btn-valider {
+    margin-top: 14px;
+    background: linear-gradient(135deg, var(--accent2), #2890d0);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: .9rem;
+    font-weight: 800;
+    padding: 8px 22px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .3px;
+  }
+  .btn-valider:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(58,180,242,.35);
+  }
+  .btn-valider:active { transform: translateY(0); }
+
+  /* ── BOTTOM CONTROLS ── */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    padding: 0 32px 40px;
+  }
+  .btn-main {
+    border: none;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    padding: 12px 30px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-main:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  .btn-main:active { transform: translateY(0); }
+
+  #btn-score {
+    background: linear-gradient(135deg, var(--gold), var(--accent1));
+    color: #0a1628;
+  }
+  #btn-corrige {
+    background: linear-gradient(135deg, #1e3a7a, #2450a0);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  #btn-reset {
+    background: rgba(255,255,255,.06);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  /* ── SCORE BANNER ── */
+  #score-banner {
+    display: none;
+    margin: 0 32px 20px;
+    padding: 18px 24px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(245,200,66,.12), rgba(244,130,10,.10));
+    border: 2px solid var(--gold);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-align: center;
+  }
+  #score-banner span { color: var(--gold); font-size: 1.6rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    header { flex-direction: column; gap: 12px; text-align: center; padding: 18px 16px; }
+    main, .controls, .intro-banner, .legend { padding-left: 16px; padding-right: 16px; margin-left: 0; margin-right: 0; }
+    #score-banner { margin: 0 0 16px; }
+    input.blank { width: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════  HEADER  ═══════════════ -->
+<header>
+  <img src="data:image/jpeg;base64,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" alt="Logo Fransid">
+  <div class="header-text">
+    <h1>Imparfait &amp; Passé Simple dans le récit</h1>
+    <p class="subtitle">Exercice interactif – Classe de 5<sup>e</sup> &nbsp;|&nbsp; Français – Narratologie</p>
+    <p class="author">✏️ Exercice de Sid KHALIFA – Fransid</p>
+  </div>
+</header>
+
+<!-- ═══════════════  INTRO  ═══════════════ -->
+<div class="intro-banner">
+  <strong>Rappel :</strong> Dans un récit, le <strong>passé simple</strong> exprime les <em>actions principales</em>, ponctuelles et successives qui font avancer l'histoire. L'<strong>imparfait</strong> décrit le <em>décor, les habitudes, les états</em> ou les <em>actions en cours</em> qui servent de toile de fond. Conjuguez chaque verbe au temps qui convient.
+</div>
+
+<div class="legend" style="margin: 12px 32px 0;">
+  <div class="legend-item"><div class="legend-dot dot-ps"></div><span>Action principale → <strong>passé simple</strong></span></div>
+  <div class="legend-item"><div class="legend-dot dot-imp"></div><span>Décor / état / habitude → <strong>imparfait</strong></span></div>
+  <div class="legend-item"><div class="legend-dot dot-ok"></div><span>Réponse correcte</span></div>
+  <div class="legend-item"><div class="legend-dot dot-err"></div><span>Réponse incorrecte</span></div>
+</div>
+
+<!-- ═══════════════  EXERCICES  ═══════════════ -->
+<main id="main-exercises"></main>
+
+<!-- ═══════════════  SCORE BANNER  ═══════════════ -->
+<div id="score-banner"></div>
+
+<!-- ═══════════════  CONTROLS  ═══════════════ -->
+<div class="controls">
+  <button class="btn-main" id="btn-score"   onclick="showScore()">🏆 Voir mon score</button>
+  <button class="btn-main" id="btn-corrige" onclick="toggleCorrige()">📖 Corrigé détaillé</button>
+  <button class="btn-main" id="btn-reset"   onclick="resetAll()">🔄 Recommencer</button>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA
+══════════════════════════════════════════ */
+const exercises = [
+  {
+    id: 1,
+    intro: "Le soleil",
+    parts: [
+      { before: "Le soleil ", verb: "se coucher", expected: "se couchait", hint: "imparfait 3sg – décor habituel", tense: "Imparfait" },
+      { before: " lentement quand le vieux berger ", verb: "rentrer", expected: "rentra", hint: "passé simple 3sg – action soudaine", tense: "Passé simple" },
+      { before: " au village.", verb: null }
+    ],
+    explication: "<strong>Se couchait</strong> (imparfait) : décor, toile de fond — le coucher de soleil durait. <strong>Rentra</strong> (passé simple) : action ponctuelle qui fait avancer le récit."
+  },
+  {
+    id: 2,
+    parts: [
+      { before: "Les enfants ", verb: "jouer", expected: "jouaient", hint: "imparfait 3pl – action en cours", tense: "Imparfait" },
+      { before: " dans la cour lorsque la cloche ", verb: "sonner", expected: "sonna", hint: "passé simple 3sg – action soudaine", tense: "Passé simple" },
+      { before: ".", verb: null }
+    ],
+    explication: "<strong>Jouaient</strong> (imparfait) : action en cours, durée indéfinie. <strong>Sonna</strong> (passé simple) : événement précis, bref, qui interrompt l'action de fond."
+  },
+  {
+    id: 3,
+    parts: [
+      { before: "La rivière ", verb: "couler", expected: "coulait", hint: "imparfait 3sg – état continu", tense: "Imparfait" },
+      { before: " doucement. Soudain, une pierre ", verb: "tomber", expected: "tomba", hint: "passé simple 3sg – action soudaine", tense: "Passé simple" },
+      { before: " dans l'eau.", verb: null }
+    ],
+    explication: "<strong>Coulait</strong> (imparfait) : état continu du décor. <strong>Tomba</strong> (passé simple) : action ponctuelle signalée par « Soudain »."
+  },
+  {
+    id: 4,
+    parts: [
+      { before: "Chaque soir, le meunier ", verb: "allumer", expected: "allumait", hint: "imparfait 3sg – habitude", tense: "Imparfait" },
+      { before: " sa lanterne. Ce soir-là, il ", verb: "entendre", expected: "entendit", hint: "passé simple 3sg – action précise", tense: "Passé simple" },
+      { before: " un bruit étrange.", verb: null }
+    ],
+    explication: "<strong>Allumait</strong> (imparfait) : habitude exprimée par « Chaque soir ». <strong>Entendit</strong> (passé simple) : rupture dans la routine, action ponctuelle."
+  },
+  {
+    id: 5,
+    parts: [
+      { before: "Le chevalier ", verb: "être", expected: "était", hint: "imparfait 3sg – état/description", tense: "Imparfait" },
+      { before: " épuisé. Il ", verb: "s'arrêter", expected: "s'arrêta", hint: "passé simple 3sg – action soudaine", tense: "Passé simple" },
+      { before: " au bord d'un ruisseau et ", verb: "boire", expected: "but", hint: "passé simple 3sg – action consécutive", tense: "Passé simple" },
+      { before: " une longue gorgée.", verb: null }
+    ],
+    explication: "<strong>Était</strong> (imparfait) : description d'un état. <strong>S'arrêta</strong> et <strong>but</strong> (passé simple) : deux actions successives qui font avancer le récit."
+  },
+  {
+    id: 6,
+    parts: [
+      { before: "La forêt ", verb: "être", expected: "était", hint: "imparfait 3sg – description du décor", tense: "Imparfait" },
+      { before: " sombre et silencieuse. Un loup ", verb: "surgir", expected: "surgit", hint: "passé simple 3sg – action soudaine", tense: "Passé simple" },
+      { before: " de derrière les arbres.", verb: null }
+    ],
+    explication: "<strong>Était</strong> (imparfait) : description du cadre. <strong>Surgit</strong> (passé simple) : événement brusque, imprévu."
+  },
+  {
+    id: 7,
+    parts: [
+      { before: "La jeune fille ", verb: "chanter", expected: "chantait", hint: "imparfait 3sg – action en cours", tense: "Imparfait" },
+      { before: " quand un prince ", verb: "frapper", expected: "frappa", hint: "passé simple 3sg – action ponctuelle", tense: "Passé simple" },
+      { before: " à sa porte.",verb: null }
+    ],
+    explication: "<strong>Chantait</strong> (imparfait) : action de fond, en déroulement. <strong>Frappa</strong> (passé simple) : événement précis qui coupe le moment."
+  },
+  {
+    id: 8,
+    parts: [
+      { before: "Les villageois ", verb: "dormir", expected: "dormaient", hint: "imparfait 3pl – état/décor", tense: "Imparfait" },
+      { before: " encore. À l'aube, le tambour ", verb: "réveiller", expected: "réveilla", hint: "passé simple 3sg – action ponctuelle", tense: "Passé simple" },
+      { before: " tout le monde.",verb: null }
+    ],
+    explication: "<strong>Dormaient</strong> (imparfait) : état collectif en cours. <strong>Réveilla</strong> (passé simple) : action ponctuelle, délimitée dans le temps."
+  },
+  {
+    id: 9,
+    parts: [
+      { before: "Le vent ", verb: "souffler", expected: "soufflait", hint: "imparfait 3sg – état/décor", tense: "Imparfait" },
+      { before: " avec force. Le marin ", verb: "tirer", expected: "tira", hint: "passé simple 3sg – action ponctuelle", tense: "Passé simple" },
+      { before: " sur les cordes, ", verb: "hisser", expected: "hissa", hint: "passé simple 3sg – action consécutive", tense: "Passé simple" },
+      { before: " la voile et ", verb: "prendre", expected: "prit", hint: "passé simple 3sg – action consécutive", tense: "Passé simple" },
+      { before: " le large.",verb: null }
+    ],
+    explication: "<strong>Soufflait</strong> (imparfait) : décor atmosphérique. <strong>Tira, hissa, prit</strong> (passé simple) : série d'actions rapides et successives qui constituent le cœur du récit."
+  },
+  {
+    id: 10,
+    parts: [
+      { before: "La vieille dame ", verb: "habiter", expected: "habitait", hint: "imparfait 3sg – habitude/état", tense: "Imparfait" },
+      { before: " seule depuis des années. Un matin, elle ", verb: "ouvrir", expected: "ouvrit", hint: "passé simple 3sg – action ponctuelle", tense: "Passé simple" },
+      { before: " sa fenêtre et ", verb: "découvrir", expected: "découvrit", hint: "passé simple 3sg – action consécutive", tense: "Passé simple" },
+      { before: " un panier de fleurs sur le seuil.",verb: null }
+    ],
+    explication: "<strong>Habitait</strong> (imparfait) : situation habituelle, état durable. <strong>Ouvrit</strong> et <strong>découvrit</strong> (passé simple) : deux actions ponctuelles et successives, pivot du récit."
+  }
+];
+
+/* ══════════════════════════════════════════
+   BUILD HTML
+══════════════════════════════════════════ */
+let corrigeVisible = false;
+
+function buildExercises() {
+  const main = document.getElementById('main-exercises');
+  main.innerHTML = '';
+
+  exercises.forEach(ex => {
+    const card = document.createElement('div');
+    card.className = 'ex-card';
+    card.id = `card-${ex.id}`;
+
+    // number badge
+    const badge = document.createElement('div');
+    badge.className = 'ex-number';
+    badge.textContent = `Exercice ${ex.id}`;
+    card.appendChild(badge);
+
+    // sentence display
+    const sentDiv = document.createElement('div');
+    sentDiv.className = 'ex-sentence';
+    let sentHTML = '';
+    ex.parts.forEach((p, i) => {
+      if (p.before) sentHTML += `<span>${escHtml(p.before)}</span>`;
+      if (p.verb) {
+        sentHTML += `<em>(${escHtml(p.verb)})</em>`;
+      }
+    });
+    sentDiv.innerHTML = sentHTML;
+    card.appendChild(sentDiv);
+
+    // blanks row
+    const row = document.createElement('div');
+    row.className = 'blanks-row';
+
+    ex.parts.forEach((p, i) => {
+      if (!p.verb) return;
+      const grp = document.createElement('div');
+      grp.className = 'blank-group';
+      const lbl = document.createElement('div');
+      lbl.className = 'blank-label';
+      lbl.textContent = p.verb;
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'blank';
+      inp.id = `inp-${ex.id}-${i}`;
+      inp.placeholder = `conjuguez…`;
+      inp.setAttribute('data-ex', ex.id);
+      inp.setAttribute('data-idx', i);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') validateCard(ex.id); });
+      grp.appendChild(lbl);
+      grp.appendChild(inp);
+      row.appendChild(grp);
+    });
+    card.appendChild(row);
+
+    // feedback
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    fb.id = `fb-${ex.id}`;
+    card.appendChild(fb);
+
+    // valider btn
+    const btn = document.createElement('button');
+    btn.className = 'btn-valider';
+    btn.textContent = '✔ Valider';
+    btn.onclick = () => validateCard(ex.id);
+    card.appendChild(btn);
+
+    // corrigé detail (hidden)
+    const det = document.createElement('div');
+    det.className = 'corrige-detail';
+    det.id = `det-${ex.id}`;
+    det.innerHTML = `<strong>Explication :</strong> ${ex.explication}`;
+    card.appendChild(det);
+
+    main.appendChild(card);
+  });
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ══════════════════════════════════════════
+   VALIDATION
+══════════════════════════════════════════ */
+function normalise(s) {
+  return s.trim().toLowerCase()
+    .replace(/'/g, "'")
+    .replace(/[àâä]/g, 'a')
+    .replace(/[éèêë]/g, 'e')
+    .replace(/[îï]/g, 'i')
+    .replace(/[ôö]/g, 'o')
+    .replace(/[ùûü]/g, 'u')
+    .replace(/ç/g, 'c')
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae');
+}
+
+function validateCard(exId) {
+  const ex = exercises.find(e => e.id === exId);
+  let allCorrect = true;
+  let anyFilled = false;
+  const results = [];
+
+  ex.parts.forEach((p, i) => {
+    if (!p.verb) return;
+    const inp = document.getElementById(`inp-${exId}-${i}`);
+    const val = inp.value;
+    if (!val.trim()) { allCorrect = false; return; }
+    anyFilled = true;
+    const ok = normalise(val) === normalise(p.expected);
+    inp.classList.remove('correct','wrong');
+    inp.classList.add(ok ? 'correct' : 'wrong');
+    if (!ok) allCorrect = false;
+    results.push({ ok, expected: p.expected, tense: p.tense });
+  });
+
+  const fb = document.getElementById(`fb-${exId}`);
+  if (!anyFilled) {
+    fb.textContent = '⚠ Veuillez remplir les cases avant de valider.';
+    fb.className = 'feedback wrong-msg';
+    return;
+  }
+
+  if (allCorrect) {
+    fb.textContent = '✅ Bravo ! Toutes les formes sont correctes.';
+    fb.className = 'feedback correct-msg';
+  } else {
+    const wrongs = results.filter(r => !r.ok);
+    fb.textContent = `❌ ${wrongs.length} erreur(s). Vérifiez vos réponses et réessayez.`;
+    fb.className = 'feedback wrong-msg';
+  }
+
+  // if corrigé is currently visible, refresh
+  if (corrigeVisible) {
+    document.getElementById(`det-${exId}`).style.display = 'block';
+  }
+}
+
+/* ══════════════════════════════════════════
+   SCORE
+══════════════════════════════════════════ */
+function showScore() {
+  let total = 0, correct = 0;
+  exercises.forEach(ex => {
+    ex.parts.forEach((p, i) => {
+      if (!p.verb) return;
+      total++;
+      const inp = document.getElementById(`inp-${ex.id}-${i}`);
+      if (inp && normalise(inp.value) === normalise(p.expected)) correct++;
+    });
+  });
+  const pct = Math.round(correct / total * 100);
+  let emoji = pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪';
+  const banner = document.getElementById('score-banner');
+  banner.style.display = 'block';
+  banner.innerHTML = `${emoji} Score : <span>${correct} / ${total}</span> &nbsp;(${pct}&nbsp;%)`;
+  banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/* ══════════════════════════════════════════
+   CORRIGÉ
+══════════════════════════════════════════ */
+function toggleCorrige() {
+  corrigeVisible = !corrigeVisible;
+  const btn = document.getElementById('btn-corrige');
+
+  exercises.forEach(ex => {
+    const det = document.getElementById(`det-${ex.id}`);
+    if (corrigeVisible) {
+      // fill correct answers visually but do NOT put them in inputs
+      det.style.display = 'block';
+      // show correct forms in detail box
+      let html = `<strong>Explication :</strong> ${ex.explication}<br><br><strong>Formes attendues :</strong><br>`;
+      ex.parts.forEach((p, i) => {
+        if (!p.verb) return;
+        const inp = document.getElementById(`inp-${ex.id}-${i}`);
+        const userVal = inp ? inp.value : '';
+        const ok = normalise(userVal) === normalise(p.expected);
+        html += `▸ <em>${p.verb}</em> → <span class="correct-form">${p.expected}</span> <span style="color:var(--muted);font-size:.8rem;">(${p.tense})</span>`;
+        if (userVal && !ok) html += ` &nbsp;<span style="color:var(--wrong)">← ta réponse : « ${userVal} »</span>`;
+        html += '<br>';
+      });
+      det.innerHTML = html;
+    } else {
+      det.style.display = 'none';
+    }
+  });
+
+  btn.textContent = corrigeVisible ? '🙈 Masquer le corrigé' : '📖 Corrigé détaillé';
+}
+
+/* ══════════════════════════════════════════
+   RESET
+══════════════════════════════════════════ */
+function resetAll() {
+  exercises.forEach(ex => {
+    ex.parts.forEach((p, i) => {
+      if (!p.verb) return;
+      const inp = document.getElementById(`inp-${ex.id}-${i}`);
+      if (inp) { inp.value = ''; inp.classList.remove('correct','wrong'); }
+    });
+    const fb = document.getElementById(`fb-${ex.id}`);
+    if (fb) { fb.textContent = ''; fb.className = 'feedback'; }
+    const det = document.getElementById(`det-${ex.id}`);
+    if (det) det.style.display = 'none';
+  });
+  corrigeVisible = false;
+  document.getElementById('btn-corrige').textContent = '📖 Corrigé détaillé';
+  document.getElementById('score-banner').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+buildExercises();
+</script>
+</body>
+</html>
